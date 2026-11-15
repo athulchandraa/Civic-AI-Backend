@@ -84,11 +84,17 @@ exports.userLoginController=async(req,res)=>{
             
             res.status(200).json({success:true,existingUser:existingUser,token:token})
         }else{
-            res.status(401).json("not an authorized user...")
+            res.status(401).json({
+                success:false,
+                message:"not an authorized user..."
+            })
         }
     }else{
         //Need Registration
-        res.status(404).json("User Not Found...")
+        res.status(404).json({
+            success:false,
+                message:"User not found..."
+        })
     }
 }
 
