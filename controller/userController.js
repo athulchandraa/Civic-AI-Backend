@@ -43,9 +43,12 @@ exports.registrationController=async(req,res)=>{
             //Save/Update OTP WRT email
 
             await otpModel.findOneAndUpdate({email},{email,otp:hashedOTP,expiresAt:new Date(Date.now()+5*60*1000)},{upsert:true,new:true})
+            console.log("Inside OTP sending Part-1");
+            
 
             //Send OTP MAIL
             await sendEmail(email,"Civic-AI Email verification",`Your OTP is ${OTP}. It expires in 5 minutes`)
+            console.log("Inside OTP sending Part-2");
 
             res.status(200).json({success:true,message:"OTP sent successfully. Please verify your email"})
     }
